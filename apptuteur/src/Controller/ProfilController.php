@@ -263,4 +263,64 @@ class ProfilController extends AbstractController
             'token_id' => $tokenId,
         ]);
     }
+
+    #[Route('/decouvrir', name: 'profil_decouvrir', methods: ['GET'])]
+    public function decouvrir(Request $request, ProfilRepository $repo, CoeurRepository $coeurRepo): Response
+    {
+        // Si le profil est pas connecté
+        $profilId = $request->getSession()->get('profil_id');
+        if ($profilId) {
+            $moi = $repo->find($profilId);
+        } else {
+            $moi = null;
+        }
+
+        if (!$moi || !$moi->isActif()) {
+            $this->addFlash('error', 'Choisissez d\'abord un profil');
+            return $this->redirectToRoute('demo_connexion');
+        }
+
+        // On récupère les param de recherche
+        $ville = trim((string) $request->query->get('ville', ''));
+        $ageMinRaw = trim((string) $request->query->get('ageMin', ''));
+        $ageMaxRaw = trim((string) $request->query->get('ageMax', ''));
+
+        // Conversion en entier uniquement si composé de chiffres, sinon null
+        if (ctype_digit($ageMinRaw)) {
+            $ageMin = (int) $ageMinRaw;
+        } else {
+            $ageMin = null;
+        }
+
+        if (ctype_digit($ageMaxRaw)) {
+            $ageMax = (int) $ageMaxRaw;
+        } else {
+            $ageMax = null;
+        }
+
+        $erreur = null;
+        $profils = [];
+
+        // Si l'âge minimum dépasse l'âge maximum, erreur sans lancer la recherche
+        if ($ageMin != null && $ageMax == null && $ageMin > $ageMax) {
+            $erreur = 'L\'âge minimum ne peut pas dépasser l\'âge maximum.';
+        } else {
+            // Liste des identifiants à exclure
+            $exclus = [$moi->getId()];
+            foreach ($coeurRepo->findBy(['emetteur' => $moi]) as $coeur) {
+                $exclus[] = $coeur->getDestinataire()->getId();
+            }
+
+            // On appelle la fonction que 
+            $profils = $repo->decouvrir($exclus, $ville, $ageMin, $ageMax);
+        }
+
+        return $this->render('profil/decouvrir.html.twig', [
+            'ville' => $ville,
+            'ageMin' => $ageMinRaw,
+            'ageMax' => $ageMaxRaw,
+            'erreur' => $erreur,
+            'profils' => $profils,
+        ]);
+    }
 }
