@@ -2,5 +2,9 @@
     <h2>Pseudo : {{ profil.pseudo }}</h2>
     <p>{{ profil.age }} ans</p>
     <p>Ville : {{ profil.ville }}</p>
+
+    <!-- Pour la description pas +80 carac (avec slice) et length si trop long -->
+    <p>{{ profil.description|default('')|slice(0, 80) }}{{ profil.description|default('')|length > 80 ? '…' : '' }}</p>
+    
     <a href="{{ path('profil_show', {id: profil.id}) }}">Voir</a>
 </div>

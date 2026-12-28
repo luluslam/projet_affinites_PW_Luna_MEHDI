@@ -8,3 +8,11 @@ body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #222; }
 /* Pour que les messages flash soient visibles */
 .flash { padding: 10px 14px; border-radius: 4px; margin-bottom: 15px; }
 .flash-success { background: #e8f6ee; border: 1px solid #27ae60; color: #1e7e45; }
+
+/* Pour mettre en valeur la route actuelle */
+nav a.actif {
+    font-weight: bold;
+    text-decoration: underline;
+    color: #da8acc;
+}
+

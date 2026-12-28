@@ -33,6 +33,7 @@ class ChargerProfilsCommand extends Command
             ["Pixel35", "1995-11-03", "Rennes", "Jeux et cuisine."],
             ["Maree29", "2000-02-18", "Brest", "Musique et voile."],
             ["Escapade", "1993-08-21", "Quimper", "Voyages et lecture."],
+            ["luna", "2007-02-12", "Rennes", "niche"],
             ["GSB", "1993-08-21", "Quimper", "Voyages et lecture."],
             ["GloireBrillante45", "2005-08-14", "Quimper", "Voyages et lecture."],
             ["SpiderMan45400", "2000-08-31", "Rennes", "Voyages et lecture."],

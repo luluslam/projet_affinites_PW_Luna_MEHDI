@@ -96,4 +96,34 @@ class ProfilRepository extends ServiceEntityRepository
         }
         return $qb->getQuery()->getResult();
     }
+
+
+
+    // Nombre de profils actifs par ville (du TP)
+    public function compterParVille(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->select('p.ville AS ville, COUNT(p.id) AS nombre')
+            ->andWhere('p.actif = :actif')
+            ->setParameter('actif', true)
+            ->groupBy('p.ville')
+            ->orderBy('nombre', 'DESC')
+            ->getQuery()
+            ->getArrayResult();
+    }
+
+
+
+    // Les pseudos qui ont eu le plus de coeurs
+    public function lesPlusAimes(int $limite = 3): array
+    {
+        return $this->createQueryBuilder('c')
+            ->select('d.pseudo AS pseudo, COUNT(c.id) AS nombre')
+            ->join('c.destinataire', 'd')
+            ->groupBy('d.id, d.pseudo')
+            ->orderBy('nombre', 'DESC')
+            ->setMaxResults($limite)
+            ->getQuery()
+            ->getArrayResult();
+    }
 }

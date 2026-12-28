@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+
+Statistiques – {{ parent() }}
+
+{% endblock %}
+
+{% block body %}
+    <h1>Statistiques</h1>
+
+    <div class="carte">
+        <p>Nombre de profils actifs : <strong>{{ nbProfilsActifs }}</strong></p>
+        <p>Nombre total de coeurs : <strong>{{ nbCoeurs }}</strong></p>
+    </div>
+
+    <h2>Profils actifs par ville</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ville</th>
+                <th>Nombre de profils</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ligne in parVille %}
+                <tr>
+                    <!-- Pour la ville et le nombre de profils -->
+                    <td>{{ ligne.ville }}</td>
+                    <td>{{ ligne.nombre }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td>Aucun profil actif.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Les 3 profils les plus aimés</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Pseudo</th>
+                <th>Coeurs reçus</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ligne in plusAimes %}
+                <tr>
+                    <!-- Pour le pseudo et le nombre de coeurs reçus -->
+                    <td>{{ ligne.pseudo }}</td>
+                    <td>{{ ligne.nombre }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td>Aucun coeur envoyé pour le moment.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

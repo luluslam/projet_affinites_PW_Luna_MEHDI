@@ -25,11 +25,26 @@
 <body>
     <nav>
         <strong>App Tuteur</strong>
-        <a href="{{ path('tuteur_index') }}">Tuteurs</a>
-        <a href="{{ path('profil_index') }}">Profils</a>
-        <a href="{{ path('profil_decouvrir') }}">Découvrir</a>
+        <!-- Pour mettre en valeur la route actuelle -->
+        {% set route = app.request.attributes.get('_route') %}
+
+        <a href="{{ path('profil_index') }}" class="{{ route == 'profil_index' ? 'actif' : '' }}">Profils</a>
+        <a href="{{ path('profil_decouvrir') }}" class="{{ route == 'profil_decouvrir' ? 'actif' : '' }}">Découvrir</a>
+        <a href="{{ path('stats_index') }}" class="{{ route == 'stats_index' ? 'actif' : '' }}">Statistiques</a>
+
+        <!-- On affiche que si on est connecté -->
+        {% if app.session.get('profil_id') %}
+
+            <a href="{{ path('coeur_mes_coeurs') }}">Mes coeurs</a>
+            
+        {% endif %}
+
+        <!-- Routes des TP d'avant (pas besoin de les mettre en valeur)-->
+
+        <!--  <a href="{{ path('tuteur_index') }}" class="{{ route == 'tuteur_index' ? 'actif' : '' }}">Tuteurs</a>
+
         <a href="#">Étudiants</a>
-        <a href="#">Sujets</a>
+        <a href="#">Sujets</a> -->
     </nav>
 
     <main>
@@ -49,12 +64,6 @@
 
  <a href="{{ path('demo_connexion') }}">Choisir un profil</a>
  
-{% endif %}
-
-
-<!-- On affiche que si on est connecté -->
-{% if app.session.get('profil_id') %}
-    <a href="{{ path('coeur_mes_coeurs') }}">Mes coeurs</a>
 {% endif %}
 
 </body>
