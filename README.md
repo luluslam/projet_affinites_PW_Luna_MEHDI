@@ -27,6 +27,10 @@ php bin/console app:charger-profils
 ```
 
 Voici l'ensemble des routes disponibles pour ce projet : 
+En executant la commande : 
+```bash
+php bin/console debug:router
+```
 
 ```text
 ---------------------- ---------- -------- ------ ----------------------------
