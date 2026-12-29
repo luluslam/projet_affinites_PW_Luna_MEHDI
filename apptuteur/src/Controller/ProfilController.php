@@ -302,16 +302,15 @@ class ProfilController extends AbstractController
         $profils = [];
 
         // Si l'âge minimum dépasse l'âge maximum, erreur sans lancer la recherche
-        if ($ageMin != null && $ageMax == null && $ageMin > $ageMax) {
+        if ($ageMin !== null && $ageMax !== null && $ageMin > $ageMax) {
             $erreur = 'L\'âge minimum ne peut pas dépasser l\'âge maximum.';
         } else {
-            // Liste des identifiants à exclure
             $exclus = [$moi->getId()];
             foreach ($coeurRepo->findBy(['emetteur' => $moi]) as $coeur) {
                 $exclus[] = $coeur->getDestinataire()->getId();
             }
 
-            // On appelle la fonction que 
+            // On appelle la fonction pour la recerche
             $profils = $repo->decouvrir($exclus, $ville, $ageMin, $ageMax);
         }
 
